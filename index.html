@@ -504,6 +504,35 @@
     @media(max-width:760px){.contact-actions{width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:420px){.contact-actions{grid-template-columns:1fr}.contact-link{min-height:50px}}
 
+  
+    .egg-dashboard-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:13px;margin-top:14px}
+    .egg-total-row{display:grid;grid-template-columns:44px 1fr 94px;gap:9px;align-items:center;margin:18px 0}
+    .egg-total-track{height:18px;border-radius:5px;background:#edf1f6;overflow:hidden}
+    .egg-total-fill{height:100%;border-radius:5px;background:#7d98bd}
+    .egg-total-fill.current{background:#285ee8}
+    .egg-axis{display:flex;justify-content:space-between;margin:6px 0 0 52px;color:#98a3b3;font-size:9px}
+    .egg-movements{display:grid;gap:12px}
+    .egg-movement{display:grid;grid-template-columns:minmax(120px,1fr) minmax(100px,1.1fr) 100px;gap:10px;align-items:center}
+    .egg-entity{font-size:11px;font-weight:700;color:#43556f;line-height:1.35}
+    .egg-entity small{display:block;color:#8793a4;font-size:9px;font-weight:500}
+    .egg-track{height:13px;border-radius:99px;background:linear-gradient(90deg,#f8eee6 0 50%,#eaf4e9 50% 100%);position:relative}
+    .egg-mid{position:absolute;left:50%;top:-3px;height:19px;border-left:1px solid #c0cad8}
+    .egg-bar{position:absolute;top:0;height:100%;border-radius:99px}
+    .egg-bar.pos{left:50%;background:#4e9b6b}
+    .egg-bar.neg{right:50%;background:#df9859}
+    .egg-delta{text-align:right;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+    .egg-delta.pos{color:#328257}.egg-delta.neg{color:#c47b39}
+    .egg-filter-count{margin:0 0 13px;color:#8a97a9;font-size:10px}
+    .lab-controls .egg-search{min-width:180px;padding:9px 11px;border:1px solid #dce4ef;border-radius:7px;background:#fff;color:#263750;font:500 11px "DM Sans"}
+    .egg-scope-note{margin-top:13px;padding:12px 14px;border-left:3px solid #285ee8;background:#f0f4ff;color:#52647d;font-size:11px;line-height:1.65}
+    body.theme-dark .egg-total-track,body.theme-dark .egg-track{background:#26364d}
+    body.theme-dark .egg-entity,body.theme-dark .egg-scope-note{color:#b5c4d8}
+    body.theme-dark .egg-scope-note{background:#1a2a41;border-color:#83b8ff}
+    body.theme-dark .egg-filter-count,body.theme-dark .egg-entity small{color:#9aabc1}
+    body.theme-dark .lab-controls .egg-search{background:#0e192a;color:#e7eef9;border-color:#34465e}
+    @media(max-width:760px){.egg-dashboard-grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.egg-movement{grid-template-columns:minmax(92px,1fr) minmax(76px,.85fr) 84px;gap:7px}.egg-total-row{grid-template-columns:40px 1fr 80px}.lab-controls .egg-search{min-width:0;width:100%}}
+
   </style>
 </head>
 <body>
@@ -696,7 +725,7 @@
             <div class="number">PROJECT 05 · REGIONAL DATA ANALYTICS</div>
             <h3>Regional Egg Production Analysis</h3>
             <p>Analisis produksi telur di 27 kabupaten dan kota di Jawa Barat menggunakan PostgreSQL. Analisis tren, komposisi unggas, perbandingan wilayah, dan validasi data dirangkum dalam enam skrip SQL tervalidasi. / PostgreSQL analysis of egg production across 27 regencies and cities in West Java, covering production trends, poultry mix, regional comparisons, and data validation in six validated SQL scripts.</p>
-            <a class="project-link" href="egg-production-dashboard.html">Buka dashboard interaktif / Open interactive dashboard ↗</a>
+            <a class="project-link" href="#egg-dashboard">Lihat dashboard interaktif di halaman ini / View the interactive dashboard below ↓</a>
             <a class="project-link" href="https://github.com/fajarsidik05/portfolio/blob/main/regional-egg-production-analysis/README.md" target="_blank" rel="noopener noreferrer">Baca ringkasan proyek / Project overview ↗</a>
             <a class="project-link" href="https://github.com/fajarsidik05/portfolio/tree/main/regional-egg-production-analysis/sql" target="_blank" rel="noopener noreferrer">Lihat 6 skrip SQL tervalidasi / View 6 validated SQL scripts ↗</a>
             <span class="tag">PostgreSQL · SQL Validated · Power BI In Progress / Dalam proses</span>
@@ -707,7 +736,40 @@
 
       
 
-<section class="content-section" id="data-lab">
+<section class="content-section" id="egg-dashboard">
+        <div class="section-top"><div><div class="eyebrow">07 / Regional Egg Production</div><h2>Dashboard Interaktif Produksi Telur</h2></div><p class="section-intro">Jelajahi hasil analisis PostgreSQL langsung di halaman ini. Filter perubahan utama produksi Jawa Barat selama 2023–2025 berdasarkan wilayah atau jenis unggas.</p></div>
+        <div class="lab-shell">
+          <div class="lab-heading"><div><span class="lab-kicker">POSTGRESQL ANALYSIS · VALIDATED SQL</span><h3>Regional Egg Production · West Java</h3></div><span class="lab-live"><i></i> INTERACTIVE · INTERAKTIF</span></div>
+          <div class="lab-controls">
+            <label>Dimensi / Dimension<select id="eggDimension"><option value="region">Wilayah / Regions</option><option value="poultry">Jenis unggas / Poultry</option></select></label>
+            <label>Arah / Direction<select id="eggDirection"><option value="all">Semua / All movements</option><option value="increase">Kenaikan / Increases</option><option value="decline">Penurunan / Declines</option></select></label>
+            <label>Urutkan / Sort<select id="eggSort"><option value="magnitude">Besar perubahan / Magnitude</option><option value="name">Nama / Name</option></select></label>
+            <input class="egg-search" id="eggSearch" type="search" placeholder="Cari wilayah atau unggas / Search" aria-label="Cari wilayah atau jenis unggas">
+            <span class="lab-note">Core comparison · Perbandingan utama: 2023–2025</span>
+          </div>
+          <div class="lab-kpis">
+            <article class="lab-kpi"><span>Total produksi · 2025 / Total production</span><strong>844.282,68 ton</strong><small>Dataset total · 27 wilayah</small></article>
+            <article class="lab-kpi"><span>Perubahan bersih · Net change</span><strong style="color:#328257">+44.546,71 ton</strong><small>+5,57% dibandingkan 2023 / versus 2023</small></article>
+            <article class="lab-kpi"><span>Cakupan data / Dataset coverage</span><strong>27 · 5</strong><small>Kabupaten/kota · jenis unggas / regions · poultry types</small></article>
+          </div>
+          <div class="egg-dashboard-grid">
+            <article class="lab-chart-card">
+              <div class="lab-chart-head"><div><b>Total Produksi / Production Total</b><small>Skala dimulai dari nol · Scale starts at zero · ton</small></div><strong>2023 ↔ 2025</strong></div>
+              <div class="egg-total-row"><span class="year">2023</span><div class="egg-total-track"><div class="egg-total-fill" style="width:86.46%"></div></div><span class="amount">799.735,97</span></div>
+              <div class="egg-total-row"><span class="year">2025</span><div class="egg-total-track"><div class="egg-total-fill current" style="width:91.27%"></div></div><span class="amount">844.282,68</span></div>
+              <div class="egg-axis"><span>0</span><span>250 rb</span><span>500 rb</span><span>750 rb</span><span>925 rb ton</span></div>
+              <p class="egg-scope-note">Total naik <strong>44.546,71 ton (+5,57%)</strong> antara 2023–2025. Kenaikan bersih menutupi perubahan yang berbeda antarwilayah dan jenis unggas. / Total production rose by <strong>44,546.71 tons (+5.57%)</strong> from 2023 to 2025; the net increase masks varied regional and poultry movements.</p>
+            </article>
+            <article class="lab-chart-card">
+              <div class="lab-chart-head"><div><b>Perubahan Produksi / Production Change</b><small>Ton · 2023–2025 · sisi kanan menunjukkan kenaikan / right side shows increases</small></div><strong id="eggMovementTotal">7 pergerakan</strong></div>
+              <p class="egg-filter-count" id="eggFilterCount" aria-live="polite">Menampilkan pergerakan wilayah terpilih.</p>
+              <div class="egg-movements" id="eggMovements" aria-live="polite"></div>
+            </article>
+          </div>
+          <p class="lab-insight" id="eggInsight">Perubahan terbesar tersedia dalam ringkasan hasil SQL. Daftar ini bukan seluruh 27 wilayah ataupun rincian semua jenis unggas.</p>
+        </div>
+      </section>
+      <section class="content-section" id="data-lab">
         <div class="section-top"><div><div class="eyebrow">07 / Interactive Playground</div><h2>Interactive Data Lab</h2></div><p class="section-intro">Eksplorasi mini dashboard dengan dataset ilustratif. Ubah periode dan kategori untuk melihat bagaimana metrik serta visualisasi ikut berubah.</p></div>
         <div class="lab-shell">
           <div class="lab-heading"><div><span class="lab-kicker">SAMPLE DATASET · DEMONSTRATION</span><h3>Retail Performance Snapshot</h3></div><span class="lab-live"><i></i> LIVE FILTER</span></div>
@@ -1001,6 +1063,46 @@
     try{savedTheme=localStorage.getItem('fajar-portfolio-theme')||'light'}catch(e){}
     applyTheme(savedTheme==='dark');
     themeToggle.addEventListener('click',()=>applyTheme(!document.body.classList.contains('theme-dark')));
+
+    // Interactive regional egg production dashboard; movements are taken from validated project findings.
+    const eggMovementData={
+      region:[
+        {id:"bogor",idName:"Kabupaten Bogor",enName:"Bogor Regency",value:108606.20},
+        {id:"sukabumi",idName:"Kabupaten Sukabumi",enName:"Sukabumi Regency",value:39111.89},
+        {id:"tasik",idName:"Kabupaten Tasikmalaya",enName:"Tasikmalaya Regency",value:-39854.25},
+        {id:"cianjur",idName:"Kabupaten Cianjur",enName:"Cianjur Regency",value:-37816.26}
+      ],
+      poultry:[
+        {id:"layer",idName:"Ayam ras petelur",enName:"Layer hens",value:60253.19},
+        {id:"local",idName:"Ayam lokal",enName:"Local chickens",value:-13095.62},
+        {id:"other",idName:"Tiga jenis lainnya (gabungan)",enName:"Other three types (combined)",value:-2610.86,detailId:"Itik, entok, dan puyuh",detailEn:"Duck, Manila duck, and quail"}
+      ]
+    };
+    const eggDimension=document.getElementById('eggDimension');
+    const eggDirection=document.getElementById('eggDirection');
+    const eggSort=document.getElementById('eggSort');
+    const eggSearch=document.getElementById('eggSearch');
+    const eggMovements=document.getElementById('eggMovements');
+    const eggFormat=n=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Math.abs(n));
+    const renderEggDashboard=()=>{
+      const all=eggMovementData[eggDimension.value];
+      const q=eggSearch.value.trim().toLowerCase();
+      const rows=all.filter(item=>{
+        const name=(item.idName+' '+item.enName+' '+(item.detailId||'')+' '+(item.detailEn||'')).toLowerCase();
+        const directionMatch=eggDirection.value==='all'||(eggDirection.value==='increase'&&item.value>0)||(eggDirection.value==='decline'&&item.value<0);
+        return directionMatch&&name.includes(q);
+      });
+      rows.sort(eggSort.value==='name'?(a,b)=>a.enName.localeCompare(b.enName):(a,b)=>Math.abs(b.value)-Math.abs(a.value));
+      const max=Math.max(1,...rows.map(item=>Math.abs(item.value)));
+      document.getElementById('eggMovementTotal').textContent=rows.length+' '+(rows.length===1?'movement':'movements')+' / pergerakan';
+      document.getElementById('eggFilterCount').textContent=eggDimension.value==='region'?'Wilayah utama terpilih · selected regional movements':'Jenis unggas utama · selected poultry movements';
+      eggMovements.innerHTML=rows.length?rows.map(item=>'<div class="egg-movement"><span class="egg-entity">'+item.idName+'<small>'+item.enName+(item.detailId?' · '+item.detailId+' / '+item.detailEn:'')+'</small></span><div class="egg-track" role="img" aria-label="'+(item.value>0?'Increase / Kenaikan':'Decline / Penurunan')+'"><i class="egg-mid"></i><i class="egg-bar '+(item.value>0?'pos':'neg')+'" style="width:'+Math.max(2,Math.abs(item.value)/max*48)+'%"></i></div><span class="egg-delta '+(item.value>0?'pos':'neg')+'">'+(item.value>0?'+':'−')+eggFormat(item.value)+'</span></div>').join(''):'<div class="project-empty">Tidak ada data yang sesuai / No matching data.</div>';
+      const insight=eggDimension.value==='region'?'Kabupaten Bogor memiliki kenaikan terbesar (+108.606,20 ton); Kabupaten Tasikmalaya memiliki penurunan terbesar (−39.854,25 ton). / Bogor Regency had the largest increase; Tasikmalaya Regency had the largest decline.':'Ayam ras petelur naik paling besar (+60.253,19 ton); tiga jenis unggas lainnya ditampilkan sebagai perubahan gabungan. / Layer hens had the largest increase; the remaining three poultry types are shown as a combined change.';
+      document.getElementById('eggInsight').textContent=insight;
+    };
+    [eggDimension,eggDirection,eggSort].forEach(el=>el.addEventListener('change',renderEggDashboard));
+    eggSearch.addEventListener('input',renderEggDashboard);
+    renderEggDashboard();
 
     // Project filtering and keyword search.
     const projectGrid=document.getElementById('projectGrid');
