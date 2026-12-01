@@ -619,6 +619,71 @@
 <style id="hero-heading-alignment">
 #home.hero-showcase h1{margin-left:auto!important;margin-right:auto!important}
 </style>
+
+<style id="portfolio-starter-inspired">
+:root{--bg:#fbfcfe;--surface:#f1f4fa;--surface2:#edf1f8;--card:#fff;--text:#172b43;--muted:#627187;--navy:#173b63;--blue:#4057c6;--line:#e5e9f2;--max:1080px;--shadow:0 10px 28px rgba(15,23,42,.065)}
+:root.theme-dark{--bg:#0b1220;--surface:#121d2e;--surface2:#1a2a41;--card:#121d2e;--text:#edf3ff;--muted:#a1b0c5;--navy:#edf3ff;--blue:#83b8ff;--line:#26364d;--shadow:0 16px 38px rgba(0,0,0,.22)}
+body{background:var(--bg)!important;background-image:none!important;color:var(--text)!important}
+.nav{background:rgba(255,255,255,.94)!important;border-color:var(--line)!important;backdrop-filter:blur(14px)}
+body.theme-dark .nav,body.theme-dark .nav.scrolled{background:rgba(10,17,29,.92)!important;border-color:var(--line)!important}
+.brand{color:var(--navy)!important}.brand span,.hero-period{color:var(--blue)!important}
+.links{color:var(--muted)!important}.links a.active,.links a:hover{color:var(--blue)!important}.links a:after{background:var(--blue)!important}
+.links.open{background:var(--card)!important;border-color:var(--line)!important}
+.utility-btn,.menu{background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important}
+.utility-btn kbd{color:var(--muted)!important;border-color:var(--line)!important}
+#home.hero-showcase{display:grid!important;flex-direction:initial!important;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr)!important;align-items:center!important;justify-content:initial!important;gap:clamp(32px,6vw,72px)!important;min-height:620px!important;padding:76px 0 72px!important;text-align:left!important}
+#home.hero-showcase .hero-copy{order:0!important;width:auto!important;max-width:680px!important;margin:0!important;text-align:left!important}
+#home.hero-showcase .hero-copy .eyebrow{width:auto!important;justify-content:flex-start!important;color:var(--blue)!important}
+#home.hero-showcase h1{width:auto!important;max-width:660px!important;margin:18px 0 22px!important;text-align:left!important;color:var(--navy)!important;font-size:clamp(48px,6.5vw,76px)!important;line-height:1.02!important;letter-spacing:-.065em!important}
+#home.hero-showcase h1 em{display:inline-block;margin-top:13px!important;color:var(--muted)!important;font-size:clamp(23px,3.1vw,36px)!important;line-height:1.18!important;letter-spacing:-.045em!important}
+#home.hero-showcase .lead{max-width:640px!important;margin:0!important;color:var(--muted)!important;font-size:16px!important;line-height:1.85!important}
+#home.hero-showcase .actions{justify-content:flex-start!important;margin-top:26px!important}
+#home.hero-showcase .btn{border-radius:8px!important;border-color:var(--line)!important;background:var(--card)!important;color:var(--text)!important}
+#home.hero-showcase .btn.primary{background:#173b63!important;color:#fff!important;border-color:#173b63!important}
+body.theme-dark #home.hero-showcase .btn.primary{background:#83b8ff!important;color:#07111f!important;border-color:#83b8ff!important}
+#home.hero-showcase .hero-footnote{justify-content:flex-start!important;margin-top:42px!important;padding-top:14px!important;border-color:var(--line)!important;color:var(--muted)!important}
+#home.hero-showcase .hero-visual{order:0!important;justify-self:end!important;width:min(100%,450px)!important;min-height:500px!important;margin:0!important;overflow:hidden!important;border:1px solid var(--line)!important;border-radius:18px!important;background:linear-gradient(145deg,#f1f5fb,#eaf0f8)!important;box-shadow:var(--shadow)!important;transform:none!important}
+#home.hero-showcase .hero-visual:before{display:none!important}
+#home.hero-showcase .hero-visual:after{inset:0!important;background:radial-gradient(ellipse at 54% 44%,rgba(89,133,200,.12),transparent 68%)!important}
+body.theme-dark #home.hero-showcase .hero-visual{background:linear-gradient(145deg,#1a2b43,#0e192a)!important;border-color:var(--line)!important}
+#home.hero-showcase .visual-topline,#home.hero-showcase .visual-orbit,#home.hero-showcase .float-label,#home.hero-showcase .visual-chart,#home.hero-showcase .visual-bottom{display:none!important}
+#home.hero-showcase .visual-core{left:50%!important;top:50%!important;width:min(100%,430px)!important;height:500px!important;padding:0!important;transform:translate(-50%,-50%)!important;background:transparent!important;box-shadow:none!important;z-index:2!important}
+#home.hero-showcase .visual-core img.hero-cutout{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;filter:drop-shadow(0 14px 24px rgba(23,43,67,.12))!important;mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%)!important}
+section.content-section{border-top:1px solid var(--line)!important}
+.section-top h2,.contact h2{color:var(--navy)!important}
+.section-intro,.card p,.interest-card p,.skill p,.project p,.experience-card p,.education-card .edu-copy{color:var(--muted)!important}
+.card,.interest-card,.skill,.tool,.project,.cert-card,.experience-card,.education-card{background:var(--card)!important;border-color:var(--line)!important;color:var(--text)!important;box-shadow:var(--shadow)!important;border-radius:14px!important}
+.interest-card{background:linear-gradient(150deg,var(--card),var(--surface))!important}
+.project:after{display:none!important}
+.interest-card h3,.skill h3,.project h3,.experience-card h3,.education-card h3,.tool b,.tool-group h3,.fact b,.cert-info h3{color:var(--navy)!important}
+.fact span,.experience-card .meta,.education-card .edu-meta,.tool small{color:var(--muted)!important}
+.tag,.tool .tool-mark{background:var(--surface2)!important;color:var(--blue)!important;border-color:var(--line)!important}
+.project-link,.resource-links a,.cert-info a{color:var(--blue)!important}
+.contact{background:var(--surface)!important;border-color:var(--line)!important}
+.contact p,footer{color:var(--muted)!important}
+#data-lab .lab-shell,#data-lab .lab-kpi,#data-lab .lab-chart-card{background:var(--card)!important;border-color:var(--line)!important;box-shadow:var(--shadow)!important}
+#data-lab .lab-heading h3,#data-lab .lab-kpi strong,#data-lab .lab-chart-head b{color:var(--navy)!important}
+#data-lab .lab-kicker,#data-lab .lab-live,#data-lab .lab-kpi span,#data-lab .lab-chart-head small,#data-lab .lab-insight{color:var(--muted)!important}
+#data-lab .lab-controls select{background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important}
+#data-lab .lab-chart{border-color:var(--line)!important;background:repeating-linear-gradient(to bottom,transparent 0,transparent 42px,var(--line) 43px)!important}
+#data-lab .lab-insight{background:var(--surface)!important;border-color:var(--blue)!important}
+@media(max-width:760px){
+ #home.hero-showcase{grid-template-columns:1fr!important;min-height:auto!important;padding:62px 0 60px!important;gap:32px!important}
+ #home.hero-showcase .hero-copy{order:1!important;max-width:100%!important}
+ #home.hero-showcase .hero-visual{order:0!important;justify-self:center!important;width:min(100%,390px)!important;min-height:390px!important}
+ #home.hero-showcase .visual-core{width:min(100%,370px)!important;height:390px!important}
+ #home.hero-showcase h1{font-size:clamp(44px,12vw,62px)!important}
+ #home.hero-showcase h1 em{font-size:clamp(22px,6vw,30px)!important}
+ #home.hero-showcase .hero-footnote{margin-top:30px!important}
+}
+@media(max-width:560px){
+ #home.hero-showcase{padding:42px 0 48px!important;gap:22px!important}
+ #home.hero-showcase .hero-visual{min-height:330px!important;width:min(100%,350px)!important}
+ #home.hero-showcase .visual-core{height:330px!important;width:min(100%,330px)!important}
+ #home.hero-showcase .hero-copy .eyebrow{font-size:9px!important}
+ #home.hero-showcase .hero-footnote{gap:10px!important;font-size:8px!important}
+}
+</style>
 </head>
 <body>
   <header class="nav">
@@ -639,7 +704,7 @@
       <section class="hero hero-showcase" id="home" style="border:0">
         <div class="hero-copy">
           <div class="eyebrow"><span class="live-mark"></span> BUSINESS · DATA · MARKETS · FINANCE · AI</div>
-          <h1>Fajar<br>Sidik<span class="hero-period">.</span><br><em>Curious by nature.<br>Driven by insight.</em></h1>
+          <h1>Fajar Sidik<span class="hero-period">.</span><br><em>Curious by nature.<br>Driven by insight.</em></h1>
           <p class="lead">Lulusan Pendidikan Bisnis Universitas Pendidikan Indonesia yang mengeksplorasi persimpangan antara data, bisnis, pasar keuangan, dan teknologi. Saya tertarik mengubah informasi menjadi pemahaman yang berguna untuk mengambil keputusan.</p>
           <div class="actions">
             <a class="btn primary" href="#projects">Jelajahi Proyek <span>↗</span></a>
