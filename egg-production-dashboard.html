@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive exploration of validated regional egg production changes in West Java, Indonesia, from 2023 to 2025.">
+<meta name="theme-color" content="#ffffff">
+<title>Regional Egg Production | Fajar Sidik</title>
+<style>
+:root{--ink:#172b43;--navy:#173b63;--blue:#2869a6;--teal:#25806a;--orange:#d58a3a;--muted:#627187;--line:#e3eaf2;--soft:#f7f9fc;--soft2:#eef3f9;--shadow:0 12px 36px rgba(25,55,90,.07)}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15px/1.6 "DM Sans",Inter,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;letter-spacing:-.03em;color:var(--navy)}.brand span{color:var(--blue)}
+.nav-right{display:flex;gap:10px;align-items:center}.nav a,.nav button{font:700 12px inherit}
+.small-link,.lang{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;color:var(--navy);cursor:pointer}.small-link:hover,.lang:hover{border-color:#b7c9dc}
+main{padding:54px 0 38px}.hero{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:25px}.eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:var(--blue)}h1,h2,h3,p{margin-top:0}h1{font:800 clamp(29px,5vw,43px)/1.13 Manrope,"Segoe UI",sans-serif;letter-spacing:-.045em;color:var(--navy);margin:8px 0 11px}.intro{color:var(--muted);max-width:680px;font-size:14px;margin:0}.status{align-self:flex-start;white-space:nowrap;border-radius:999px;background:#f4f7fb;border:1px solid var(--line);padding:8px 12px;color:#51657c;font-weight:750;font-size:11px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:15px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 20px rgba(25,55,90,.035);padding:20px}.kpi-label{color:var(--muted);font-size:11px;font-weight:700}.kpi-value{font:800 clamp(21px,3vw,28px)/1.25 Manrope,"Segoe UI",sans-serif;letter-spacing:-.035em;color:var(--navy);margin:8px 0 2px;font-variant-numeric:tabular-nums}.kpi-sub{font-size:10px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:15px;margin-bottom:15px}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:17px}.card-head h2{font:750 16px/1.35 Manrope,"Segoe UI",sans-serif;color:var(--navy);margin:0}.hint{font-size:10px;color:var(--muted);margin:4px 0 0}.badge{font-size:9px;font-weight:800;color:#526b84;background:var(--soft2);padding:6px 8px;border-radius:999px;white-space:nowrap}
+.total-row{display:grid;grid-template-columns:45px 1fr 91px;gap:9px;align-items:center;margin:17px 0}.year{font-size:11px;font-weight:800;color:var(--muted)}.track{height:18px;border-radius:5px;background:#eff3f7;overflow:hidden}.fill-total{height:100%;border-radius:5px;background:var(--navy)}.fill-total.current{background:var(--blue)}.amount{text-align:right;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}.axis{display:flex;justify-content:space-between;margin:5px 0 0 54px;color:#8997a8;font-size:9px}.callout{margin-top:18px;padding:12px 13px;border-radius:10px;background:#f1f6fb;color:#405e79;font-size:11px}.callout b{color:var(--navy)}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:-2px 0 15px}.control{display:flex;flex-direction:column;gap:4px}.control label{font-size:9px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.07em}.control select,.control input{height:34px;border:1px solid var(--line);border-radius:7px;padding:0 10px;background:white;color:var(--navy);font:600 11px inherit;min-width:132px}.control input{min-width:165px}.movement-list{display:grid;gap:11px}.movement{display:grid;grid-template-columns:minmax(110px,1.15fr) minmax(110px,1fr) 104px;gap:10px;align-items:center}.entity{font-size:11px;font-weight:700;color:#455c73;line-height:1.4}.entity small{display:block;color:#8290a2;font-size:9px;font-weight:500}.barline{height:12px;border-radius:99px;background:linear-gradient(90deg,#f7eee4 0 50%,#e9f3ef 50% 100%);position:relative}.midline{position:absolute;left:50%;height:18px;top:-3px;border-left:1px solid #b9c8d2}.bar{height:100%;position:absolute;top:0;border-radius:99px}.bar.pos{left:50%;background:var(--teal)}.bar.neg{right:50%;background:var(--orange)}.delta{text-align:right;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}.delta.pos{color:var(--teal)}.delta.neg{color:var(--orange)}.empty{font-size:12px;color:var(--muted);padding:22px;text-align:center;background:var(--soft);border-radius:10px}.scope{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px}.note{font-size:10px;color:var(--muted);padding:4px 2px}.note strong{color:var(--navy)}footer{border-top:1px solid var(--line);margin-top:25px;padding:17px 0;color:#8290a2;font-size:10px;display:flex;justify-content:space-between;gap:14px}
+@media(max-width:780px){.kpis{grid-template-columns:repeat(2,1fr)}.layout,.scope{grid-template-columns:1fr}.hero{display:block}.status{display:inline-block;margin-top:15px}}
+@media(max-width:500px){.wrap{width:min(100% - 28px,1120px)}main{padding-top:36px}.kpis{gap:8px}.card{padding:15px}.movement{grid-template-columns:1fr 1fr 82px;gap:7px}.control select,.control input{min-width:0;width:100%}.control{flex:1 1 42%}.nav{height:60px}.small-link{padding:8px}.brand{font-size:13px}footer{flex-direction:column}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html#projects">FAJAR SIDIK<span>.</span></a><div class="nav-right"><a class="small-link" href="index.html#projects" data-id="← Kembali ke portofolio" data-en="← Back to portfolio">← Kembali ke portofolio</a><button class="lang" id="lang" type="button" aria-label="Switch language">EN</button></div></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow" data-id="Eksplorasi data · Jawa Barat, Indonesia" data-en="Data exploration · West Java, Indonesia">Eksplorasi data · Jawa Barat, Indonesia</div><h1 data-id="Analisis Produksi Telur Regional" data-en="Regional Egg Production Analysis">Analisis Produksi Telur Regional</h1><p class="intro" data-id="Jelajahi angka produksi yang tervalidasi dan perubahan produksi 2023–2025 pada wilayah serta jenis unggas terpilih." data-en="Explore validated production totals and 2023–2025 changes across selected regions and poultry groups.">Jelajahi angka produksi yang tervalidasi dan perubahan produksi 2023–2025 pada wilayah serta jenis unggas terpilih.</p></div><div class="status" data-id="Dashboard web · Eksplorasi terbatas" data-en="Web dashboard · Focused exploration">Dashboard web · Eksplorasi terbatas</div></section>
+<section class="kpis" aria-label="Project summary">
+<article class="card"><div class="kpi-label" data-id="Total produksi · 2025" data-en="Total production · 2025">Total produksi · 2025</div><div class="kpi-value">844.282,68 <small style="font:700 11px inherit">ton</small></div><div class="kpi-sub" data-id="Total dataset tercatat" data-en="Recorded dataset total">Total dataset tercatat</div></article>
+<article class="card"><div class="kpi-label" data-id="Perubahan bersih · 2023–2025" data-en="Net change · 2023–2025">Perubahan bersih · 2023–2025</div><div class="kpi-value" style="color:var(--teal)">+44.546,71 <small style="font:700 11px inherit">ton</small></div><div class="kpi-sub">+5,57% <span data-id="dibandingkan 2023" data-en="versus 2023">dibandingkan 2023</span></div></article>
+<article class="card"><div class="kpi-label" data-id="Wilayah" data-en="Regions">Wilayah</div><div class="kpi-value">27</div><div class="kpi-sub" data-id="Kabupaten dan kota" data-en="Regencies and cities">Kabupaten dan kota</div></article>
+<article class="card"><div class="kpi-label" data-id="Jenis unggas" data-en="Poultry types">Jenis unggas</div><div class="kpi-value">5</div><div class="kpi-sub">1.215 <span data-id="catatan produksi" data-en="production records">catatan produksi</span></div></article>
+</section>
+<section class="layout">
+<article class="card"><div class="card-head"><div><h2 data-id="Total produksi" data-en="Total production">Total produksi</h2><p class="hint" data-id="Perbandingan tervalidasi · ton" data-en="Validated comparison · tons">Perbandingan tervalidasi · ton</p></div><span class="badge">2023 ↔ 2025</span></div>
+<div class="total-row"><span class="year">2023</span><div class="track"><div class="fill-total" style="width:86.46%"></div></div><span class="amount">799.735,97</span></div>
+<div class="total-row"><span class="year">2025</span><div class="track"><div class="fill-total current" style="width:91.27%"></div></div><span class="amount">844.282,68</span></div>
+<div class="axis"><span>0</span><span>250 rb</span><span>500 rb</span><span>750 rb</span><span>925 rb ton</span></div>
+<div class="callout"><b>+44.546,71 ton</b> <span data-id="perubahan bersih. Kenaikan total tidak merata antarwilayah dan jenis unggas." data-en="net change. Growth varies across regions and poultry types.">perubahan bersih. Kenaikan total tidak merata antarwilayah dan jenis unggas.</span></div>
+</article>
+<article class="card"><div class="card-head"><div><h2 data-id="Perubahan terpilih" data-en="Selected movements">Perubahan terpilih</h2><p class="hint" data-id="Perubahan produksi · ton · 2023–2025" data-en="Production change · tons · 2023–2025">Perubahan produksi · ton · 2023–2025</p></div><span class="badge" data-id="Pilih dimensi" data-en="Choose a dimension">Pilih dimensi</span></div>
+<div class="controls">
+<div class="control"><label for="dimension" data-id="Dimensi" data-en="Dimension">Dimensi</label><select id="dimension"><option value="region">Wilayah / Regions</option><option value="poultry">Jenis unggas / Poultry</option></select></div>
+<div class="control"><label for="direction" data-id="Arah perubahan" data-en="Direction">Arah perubahan</label><select id="direction"><option value="all">Semua / All</option><option value="pos">Kenaikan / Increase</option><option value="neg">Penurunan / Decline</option></select></div>
+<div class="control"><label for="sort" data-id="Urutkan" data-en="Sort by">Urutkan</label><select id="sort"><option value="abs">Besar perubahan / Magnitude</option><option value="name">Nama / Name</option></select></div>
+<div class="control"><label for="search" data-id="Cari" data-en="Search">Cari</label><input id="search" type="search" placeholder="Cari wilayah atau unggas" aria-label="Search selected movements"></div>
+</div>
+<div class="movement-list" id="movementList" aria-live="polite"></div>
+</article>
+</section>
+<section class="scope">
+<article class="card"><div class="card-head"><div><h2 data-id="Apa yang terlihat" data-en="What this shows">Apa yang terlihat</h2><p class="hint" data-id="Perubahan yang menonjol dalam hasil SQL" data-en="Notable movements in the SQL findings">Perubahan yang menonjol dalam hasil SQL</p></div></div><p style="font-size:12px;color:var(--muted);margin-bottom:0" data-id="Kabupaten Bogor mencatat kenaikan regional terbesar (+108.606,20 ton), sedangkan Kabupaten Tasikmalaya mencatat penurunan terbesar (−39.854,25 ton). Ayam ras petelur naik paling besar (+60.253,19 ton); ayam lokal turun 13.095,62 ton." data-en="Bogor Regency recorded the largest regional increase (+108,606.20 tons), while Tasikmalaya Regency recorded the largest decline (−39,854.25 tons). Layer hens had the largest poultry increase (+60,253.19 tons); local chickens declined by 13,095.62 tons.">Kabupaten Bogor mencatat kenaikan regional terbesar (+108.606,20 ton), sedangkan Kabupaten Tasikmalaya mencatat penurunan terbesar (−39.854,25 ton). Ayam ras petelur naik paling besar (+60.253,19 ton); ayam lokal turun 13.095,62 ton.</p></article>
+<article class="card"><div class="card-head"><div><h2 data-id="Status & batasan" data-en="Status & limits">Status & batasan</h2><p class="hint" data-id="Baca angka dalam konteksnya" data-en="Read the figures in context">Baca angka dalam konteksnya</p></div><span class="badge" style="color:#a46427;background:#fbf4eb">Power BI · In Progress</span></div><p style="font-size:12px;color:var(--muted);margin-bottom:0" data-id="Dashboard web ini menampilkan total 2023–2025 dan perubahan terbesar yang tersedia pada ringkasan SQL. Daftar pergerakan bukan seluruh 27 wilayah. Data produksi agregat tidak menjelaskan penyebab perubahan. Dashboard Power BI masih dalam proses." data-en="This web dashboard shows 2023–2025 totals and the largest movements available in the SQL summary. The movement list is not the full set of 27 regions. Aggregate production data does not explain the causes of change. The Power BI dashboard remains in progress.">Dashboard web ini menampilkan total 2023–2025 dan perubahan terbesar yang tersedia pada ringkasan SQL. Daftar pergerakan bukan seluruh 27 wilayah. Data produksi agregat tidak menjelaskan penyebab perubahan. Dashboard Power BI masih dalam proses.</p></article>
+</section>
+<p class="note"><strong data-id="Sumber:" data-en="Source:">Sumber:</strong> PostgreSQL findings dan rekonsiliasi proyek. Perbandingan utama menggunakan 2023 dan 2025; cakupan penuh 2026 belum dikonfirmasi. <a href="https://github.com/fajarsidik05/portfolio/blob/main/regional-egg-production-analysis/README.md" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:700" data-id="Buka ringkasan proyek ↗" data-en="Open project summary ↗">Buka ringkasan proyek ↗</a> · <a href="https://github.com/fajarsidik05/portfolio/tree/main/regional-egg-production-analysis/sql" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:700" data-id="Lihat skrip SQL ↗" data-en="View SQL scripts ↗">Lihat skrip SQL ↗</a></p>
+<footer><span>© 2026 Fajar Sidik · Regional Egg Production Analysis</span><span>PostgreSQL · 6 validated SQL scripts · Power BI in progress</span></footer>
+</main>
+<script>
+const movements={
+ region:[
+  {id:"bogor",idName:"Kabupaten Bogor",enName:"Bogor Regency",value:108606.20},
+  {id:"sukabumi",idName:"Kabupaten Sukabumi",enName:"Sukabumi Regency",value:39111.89},
+  {id:"tasik",idName:"Kabupaten Tasikmalaya",enName:"Tasikmalaya Regency",value:-39854.25},
+  {id:"cianjur",idName:"Kabupaten Cianjur",enName:"Cianjur Regency",value:-37816.26}
+ ],
+ poultry:[
+  {id:"layers",idName:"Ayam ras petelur",enName:"Layer hens",value:60253.19},
+  {id:"local",idName:"Ayam lokal",enName:"Local chickens",value:-13095.62},
+  {id:"other",idName:"Tiga jenis unggas lainnya (gabungan)",enName:"Other three poultry types (combined)",value:-2610.86}
+ ]};
+let language="id";
+const list=document.getElementById("movementList");
+const direction=document.getElementById("direction"),dimension=document.getElementById("dimension"),sort=document.getElementById("sort"),search=document.getElementById("search");
+const fmt=n=>new Intl.NumberFormat(language==="id"?"id-ID":"en-US",{minimumFractionDigits:2,maximumFractionDigits:2}).format(Math.abs(n));
+function render(){
+ const rows=movements[dimension.value].filter(x=>(direction.value==="all"||(direction.value==="pos"&&x.value>0)||(direction.value==="neg"&&x.value<0))&&((language==="id"?x.idName:x.enName).toLowerCase().includes(search.value.trim().toLowerCase())));
+ rows.sort(sort.value==="name"?(a,b)=>(language==="id"?a.idName:a.enName).localeCompare(language==="id"?b.idName:b.enName): (a,b)=>Math.abs(b.value)-Math.abs(a.value));
+ const max=Math.max(1,...rows.map(x=>Math.abs(x.value)));
+ list.innerHTML=rows.length?rows.map(x=>'<div class="movement"><span class="entity">'+(language==="id"?x.idName:x.enName)+(x.id==="other"?'<small>'+(language==="id"?"Duck, Manila duck, dan puyuh · gabungan":"Duck, Manila duck, and quail · combined")+'</small>':'')+'</span><div class="barline" aria-label="'+(x.value>0?"Increase":"Decline")+'"><i class="midline"></i><div class="bar '+(x.value>0?"pos":"neg")+'" style="width:'+Math.max(2,Math.abs(x.value)/max*48)+'%"></div></div><span class="delta '+(x.value>0?"pos":"neg")+'">'+(x.value>0?"+":"−")+fmt(x.value)+'</span></div>').join(""):'<div class="empty">'+(language==="id"?"Tidak ada perubahan yang cocok dengan filter.":"No movements match these filters.")+'</div>';
+}
+[dimension,direction,sort].forEach(el=>el.addEventListener("change",render));search.addEventListener("input",render);
+document.getElementById("lang").addEventListener("click",()=>{
+ language=language==="id"?"en":"id";document.documentElement.lang=language;
+ document.getElementById("lang").textContent=language==="id"?"EN":"ID";
+ document.querySelectorAll("[data-id][data-en]").forEach(el=>el.textContent=el.getAttribute("data-"+language));
+ search.placeholder=language==="id"?"Cari wilayah atau unggas":"Search regions or poultry";
+ render();
+});
+render();
+</script>
+</body></html>
