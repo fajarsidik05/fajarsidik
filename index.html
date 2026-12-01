@@ -1165,7 +1165,7 @@
       document.getElementById('eggFilterCount').textContent='Jumlah pada pilihan saat ini / Net of current selection: '+(filteredSum>=0?'+':'−')+eggNum(filteredSum)+' ton';
       const selected=rows[0];
       eggMovements.innerHTML=rows.length?rows.map(item=>{
-        const displayed=eggMeasure.value==='tons'?((item.value>0?'+':'−')+eggNum(item.value)+' ton'):((item.value>0?'+':'−')+eggPct(item.value/eggNet*100)+'%');
+        const displayed=eggMeasure.value==='tons'?((item.value>0?'+':'−')+eggNum(item.value)+' ton'):((item.value>0?'+':'−')+eggPct(Math.abs(item.value/eggNet*100))+'%');
         const barWidth=Math.max(2,Math.abs(item.value)/max*48);
         return '<button type="button" class="egg-movement" data-egg-id="'+item.id+'" aria-label="Select '+item.enName+'"><span class="egg-entity">'+item.idName+'<small>'+item.enName+(item.detailId?' · '+item.detailId+' / '+item.detailEn:'')+'</small></span><span class="egg-track" role="img" aria-label="'+(item.value>0?'Increase / Kenaikan':'Decline / Penurunan')+'"><i class="egg-mid"></i><i class="egg-bar '+(item.value>0?'pos':'neg')+'" style="width:'+barWidth+'%"></i></span><span class="egg-delta '+(item.value>0?'pos':'neg')+'">'+displayed+'</span></button>';
       }).join(''):'<div class="project-empty">Tidak ada data yang sesuai / No matching data.</div>';
@@ -1175,7 +1175,7 @@
     function showEggDetail(item,rows){
       if(!item){eggDetail.innerHTML='<h4>Pilih pergerakan / Select a movement</h4><p>Ubah filter untuk melihat angka. / Adjust filters to view movements.</p>';return}
       eggMovements.querySelectorAll('.egg-movement').forEach(button=>button.classList.toggle('selected',button.dataset.eggId===item.id));
-      const pct=eggPct(item.value/eggNet*100),rankText=item.value>0?'kenaikan / increase #'+item.rank:'penurunan / decline #'+item.rank;
+      const pct=eggPct(Math.abs(item.value/eggNet*100)),rankText=item.value>0?'kenaikan / increase #'+item.rank:'penurunan / decline #'+item.rank;
       const dimension=eggDimension.value==='region'?'perubahan wilayah dibanding perubahan bersih provinsi / regional change relative to provincial net change':'bagian dari perubahan bersih provinsi / share of provincial net change';
       eggDetail.innerHTML='<h4>'+eggLabel(item)+'</h4><p><strong>'+(item.value>0?'+':'−')+eggNum(item.value)+' ton</strong> · '+rankText+' · '+(item.value>0?'+':'−')+pct+'% '+dimension+'.'+(eggDimension.value==='region'?' Angka wilayah lain tidak ditampilkan pada ringkasan ini. / Other regional changes are not listed in this summary.':'')+'</p>';
     }
