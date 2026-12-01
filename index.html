@@ -1366,69 +1366,9 @@ render();
     applyTheme(savedTheme==='dark');
     themeToggle.addEventListener('click',()=>applyTheme(!document.body.classList.contains('theme-dark')));
 
-    // Interactive dashboard based on validated project findings.
-    const eggData={
-      region:[
-        {id:"bogor",idName:"Kabupaten Bogor",enName:"Bogor Regency",value:108606.20,rank:1},
-        {id:"sukabumi",idName:"Kabupaten Sukabumi",enName:"Sukabumi Regency",value:39111.89,rank:2},
-        {id:"tasik",idName:"Kabupaten Tasikmalaya",enName:"Tasikmalaya Regency",value:-39854.25,rank:1},
-        {id:"cianjur",idName:"Kabupaten Cianjur",enName:"Cianjur Regency",value:-37816.26,rank:2}
-      ],
-      poultry:[
-        {id:"layer",idName:"Ayam ras petelur",enName:"Layer hens",value:60253.19,rank:1},
-        {id:"local",idName:"Ayam lokal",enName:"Local chickens",value:-13095.62,rank:1},
-        {id:"other",idName:"Tiga jenis lainnya (gabungan)",enName:"Other three types (combined)",value:-2610.86,rank:2,detailId:"Itik, entok, dan puyuh",detailEn:"Duck, Manila duck, and quail"}
-      ]
-    };
-    const eggNet=44546.71;
-    const eggDimension=document.getElementById('eggDimension'),eggDirection=document.getElementById('eggDirection'),eggSort=document.getElementById('eggSort'),eggLimit=document.getElementById('eggLimit'),eggMeasure=document.getElementById('eggMeasure'),eggSearch=document.getElementById('eggSearch');
-    const eggMovements=document.getElementById('eggMovements'),eggDetail=document.getElementById('eggDetail');
-    const eggNum=n=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Math.abs(n));
-    const eggPct=n=>new Intl.NumberFormat('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1}).format(n);
-    const eggLabel=item=>item.idName+' / '+item.enName;
-    function renderEggDashboard(){
-      const data=eggData[eggDimension.value],q=eggSearch.value.trim().toLocaleLowerCase();
-      let rows=data.filter(item=>{
-        const words=(item.idName+' '+item.enName+' '+(item.detailId||'')+' '+(item.detailEn||'')).toLocaleLowerCase();
-        const dir=eggDirection.value==='all'||(eggDirection.value==='increase'&&item.value>0)||(eggDirection.value==='decline'&&item.value<0);
-        return dir&&words.includes(q);
-      });
-      if(eggSort.value==='name')rows.sort((a,b)=>a.enName.localeCompare(b.enName));
-      else if(eggSort.value==='asc')rows.sort((a,b)=>b.value-a.value);
-      else if(eggSort.value==='desc')rows.sort((a,b)=>a.value-b.value);
-      else rows.sort((a,b)=>Math.abs(b.value)-Math.abs(a.value));
-      if(eggLimit.value!=='all')rows=rows.slice(0,Number(eggLimit.value));
-      const max=Math.max(1,...rows.map(item=>Math.abs(item.value)));
-      document.getElementById('eggVisibleCount').textContent=rows.length;
-      document.getElementById('eggVisibleLabel').textContent=eggDimension.value==='region'?'Wilayah utama / leading regions':'Kelompok unggas / poultry groups';
-      document.getElementById('eggChartSubtitle').textContent=eggDimension.value==='region'?'Wilayah utama · selected regional movements · 2023–2025':'Jenis unggas · poultry groups · 2023–2025';
-      document.getElementById('eggChartTotal').textContent=rows.length+' pergerakan / movements';
-      const filteredSum=rows.reduce((sum,item)=>sum+item.value,0);
-      document.getElementById('eggFilterCount').textContent='Jumlah pada pilihan saat ini / Net of current selection: '+(filteredSum>=0?'+':'−')+eggNum(filteredSum)+' ton';
-      const selected=rows[0];
-      eggMovements.innerHTML=rows.length?rows.map(item=>{
-        const displayed=eggMeasure.value==='tons'?((item.value>0?'+':'−')+eggNum(item.value)+' ton'):((item.value>0?'+':'−')+eggPct(Math.abs(item.value/eggNet*100))+'%');
-        const barWidth=Math.max(2,Math.abs(item.value)/max*48);
-        return '<button type="button" class="egg-movement" data-egg-id="'+item.id+'" aria-label="Select '+item.enName+'"><span class="egg-entity">'+item.idName+'<small>'+item.enName+(item.detailId?' · '+item.detailId+' / '+item.detailEn:'')+'</small></span><span class="egg-track" role="img" aria-label="'+(item.value>0?'Increase / Kenaikan':'Decline / Penurunan')+'"><i class="egg-mid"></i><i class="egg-bar '+(item.value>0?'pos':'neg')+'" style="width:'+barWidth+'%"></i></span><span class="egg-delta '+(item.value>0?'pos':'neg')+'">'+displayed+'</span></button>';
-      }).join(''):'<div class="project-empty">Tidak ada data yang sesuai / No matching data.</div>';
-      eggMovements.querySelectorAll('.egg-movement').forEach(button=>button.addEventListener('click',()=>showEggDetail(rows.find(row=>row.id===button.dataset.eggId),rows)));
-      showEggDetail(selected,rows);
-    }
-    function showEggDetail(item,rows){
-      if(!item){eggDetail.innerHTML='<h4>Pilih pergerakan / Select a movement</h4><p>Ubah filter untuk melihat angka. / Adjust filters to view movements.</p>';return}
-      eggMovements.querySelectorAll('.egg-movement').forEach(button=>button.classList.toggle('selected',button.dataset.eggId===item.id));
-      const pct=eggPct(Math.abs(item.value/eggNet*100)),rankText=item.value>0?'kenaikan / increase #'+item.rank:'penurunan / decline #'+item.rank;
-      const dimension=eggDimension.value==='region'?'perubahan wilayah dibanding perubahan bersih provinsi / regional change relative to provincial net change':'bagian dari perubahan bersih provinsi / share of provincial net change';
-      eggDetail.innerHTML='<h4>'+eggLabel(item)+'</h4><p><strong>'+(item.value>0?'+':'−')+eggNum(item.value)+' ton</strong> · '+rankText+' · '+(item.value>0?'+':'−')+pct+'% '+dimension+'.'+(eggDimension.value==='region'?' Angka wilayah lain tidak ditampilkan pada ringkasan ini. / Other regional changes are not listed in this summary.':'')+'</p>';
-    }
-    const eggPoultryRows=eggData.poultry,eggContribution=document.getElementById('eggPoultryContribution');
-    eggContribution.innerHTML=eggPoultryRows.map(item=>{
-      const pct=item.value/eggNet*100,width=Math.min(48,Math.abs(pct)/140*48);
-      return '<div class="egg-contrib-row"><span>'+item.idName+'<small style="display:block;color:#8793a4">'+item.enName+'</small></span><span class="egg-contrib-track"><i class="egg-contrib-fill '+(item.value>0?'pos':'neg')+'" style="width:'+width+'%"></i></span><strong style="text-align:right;color:'+(item.value>0?'#328257':'#c47b39')+'">'+(item.value>0?'+':'−')+eggPct(Math.abs(pct))+'%</strong></div>';
-    }).join('');
-    [eggDimension,eggDirection,eggSort,eggLimit,eggMeasure].forEach(control=>control.addEventListener('change',renderEggDashboard));
-    eggSearch.addEventListener('input',renderEggDashboard);
-    renderEggDashboard();
+    // Removed obsolete dashboard script that referenced controls no longer present in the page.
+
+
 
     // Project filtering and keyword search.
     const projectGrid=document.getElementById('projectGrid');
