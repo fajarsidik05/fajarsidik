@@ -568,6 +568,19 @@
     @media(max-width:560px){.egg-movement{grid-template-columns:minmax(92px,1fr) minmax(76px,.85fr) 84px;gap:7px}.egg-total-row{grid-template-columns:40px 1fr 80px}.lab-controls .egg-search{min-width:0;width:100%}}
 
   </style>
+  <style id="hero-portrait-cutout">
+#home.hero-showcase .hero-copy{z-index:2}
+#home.hero-showcase .hero-visual{z-index:1;min-height:650px!important;width:calc(100% + 120px);margin-left:-100px;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+#home.hero-showcase .hero-visual:before{display:none}
+#home.hero-showcase .hero-visual:after{content:"";position:absolute;inset:6% 0 8% 8%;background:radial-gradient(ellipse at 60% 45%,rgba(111,161,213,.14),transparent 68%);pointer-events:none}
+#home.hero-showcase .visual-topline,#home.hero-showcase .visual-orbit,#home.hero-showcase .float-label,#home.hero-showcase .visual-chart,#home.hero-showcase .visual-bottom{display:none}
+#home.hero-showcase .visual-core{position:absolute;left:54%;top:50%;width:min(100%,520px);height:620px;padding:0;transform:translate(-50%,-50%);background:transparent;box-shadow:none;z-index:2}
+#home.hero-showcase .visual-core img.hero-cutout{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 20px 32px rgba(23,43,67,.16));mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%)}
+@media(max-width:760px){
+#home.hero-showcase .hero-visual{width:100%;min-height:440px!important;margin:0}
+#home.hero-showcase .visual-core{left:50%;top:50%;width:min(94vw,420px);height:440px;transform:translate(-50%,-50%)}
+}
+  </style>
 </head>
 <body>
   <header class="nav">
@@ -600,7 +613,7 @@
         <aside class="hero-visual" aria-label="Visualisasi data dan profil">
           <div class="visual-topline"><span>PERSONAL OVERVIEW</span><span>FS / 026</span></div>
           <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
-          <div class="visual-core"><img src="foto%20Profesional.jpeg" alt="Foto profil Fajar Sidik"></div>
+          <div class="visual-core"><img class="hero-cutout" src="assets/fajar-profile-cutout.png" alt="Foto Fajar Sidik tanpa latar"></div>
           <div class="float-label label-data"><b>01</b><span>DATA<br>ANALYTICS</span></div>
           <div class="float-label label-market"><b>02</b><span>MARKET<br>INSIGHT</span></div>
           <div class="float-label label-ai"><b>03</b><span>AI &<br>TECHNOLOGY</span></div>
