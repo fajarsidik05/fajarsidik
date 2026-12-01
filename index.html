@@ -684,6 +684,18 @@ section.content-section{border-top:1px solid var(--line)!important}
  #home.hero-showcase .hero-footnote{gap:10px!important;font-size:8px!important}
 }
 </style>
+
+<style id="mobile-starter-order">
+@media(max-width:760px){
+ #home.hero-showcase .hero-copy{order:0!important}
+ #home.hero-showcase .hero-visual{order:1!important;justify-self:center!important;margin:10px auto 0!important;width:min(100%,420px)!important;min-height:370px!important}
+ #home.hero-showcase .visual-core{width:min(100%,400px)!important;height:370px!important}
+}
+@media(max-width:560px){
+ #home.hero-showcase .hero-visual{width:min(100%,350px)!important;min-height:330px!important}
+ #home.hero-showcase .visual-core{width:min(100%,330px)!important;height:330px!important}
+}
+</style>
 </head>
 <body>
   <header class="nav">
